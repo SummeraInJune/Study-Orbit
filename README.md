@@ -23,6 +23,12 @@
 
 规划数据和设置保存在本机。保存账号凭据为可选功能；系统加密可用时，软件使用 Electron 的 `safeStorage` 加密保存。启用基于位置的天气时，所选位置会用于向 Open-Meteo 请求天气数据。
 
+### AI 声明
+
+本项目的代码和文档在开发过程中使用了 AI 编程助手辅助编写，相关产出均经过人工审核与测试。
+
+当前版本不包含 AI 功能：软件不调用大模型或 AI 服务，也不会将课程、作业、账号或本地规划数据发送给任何 AI 服务。
+
 ### 开发
 
 应用源码位于 [`source/`](source/)。
@@ -68,6 +74,12 @@ The current application version is **0.2.2.0**.
 Study Orbit is an independent project and is not affiliated with or endorsed by Chaoxing. It is designed as a read-only planner: it does not submit or answer assignments, upload work, or change account details.
 
 Planning data and settings are stored locally. Saving account credentials is optional and uses Electron's `safeStorage` when operating-system encryption is available. If location-based weather is enabled, the selected location is used to request weather data from Open-Meteo.
+
+### AI disclosure
+
+The source code and documentation of this project were written with the help of AI coding assistants. All AI-assisted output was reviewed and tested by a human.
+
+The current version does not include AI features: the application does not call large language models or AI services, and does not send course, assignment, account, or local planning data to any AI service.
 
 ### Development
 
