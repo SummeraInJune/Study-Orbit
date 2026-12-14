@@ -1,0 +1,80 @@
+{
+  "name": "assignment-assistant",
+  "productName": "学习帮",
+  "private": true,
+  "version": "0.2.2",
+  "displayVersion": "0.2.2.0",
+  "description": "Read-only assignment planner with Gantt view",
+  "author": "assignment-assistant",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k -s first \"vite\" \"wait-on tcp:5181 && electron .\"",
+    "dev:renderer": "vite",
+    "dev:electron": "electron .",
+    "build": "vite build",
+    "test:logic": "node --test scripts/logic.test.mjs",
+    "debug:adapters": "electron scripts/debug-adapters.js",
+    "debug:fixture": "node scripts/debug-fixture.mjs",
+    "preview": "vite preview",
+    "build:native": "node-gyp rebuild --directory native/desktop-host",
+    "pack:dir": "npm run build && electron-builder --dir --win",
+    "dist:win": "npm run build && npm run build:native && electron-builder --win nsis --x64",
+    "dist:win:selfsigned": "npm run build && npm run build:native && electron-builder --config electron-builder.selfsigned.cjs --win nsis --x64"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.10",
+    "concurrently": "^10.0.7",
+    "electron": "^45.3.0",
+    "electron-builder": "26.18.1",
+    "frappe-gantt": "^1.2.2",
+    "node-gyp": "^13.1.0",
+    "vite": "^8.3.7",
+    "vue": "^3.5.45",
+    "wait-on": "^9.5.1"
+  },
+  "build": {
+    "appId": "com.xuexitong.assignment-assistant",
+    "productName": "学习帮",
+    "electronVersion": "45.3.1",
+    "asar": true,
+    "npmRebuild": false,
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "dist/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native/desktop-host/build/Release/desktop_host.node",
+        "to": "native/desktop_host.node"
+      }
+    ],
+    "extraFiles": [
+      {
+        "from": "docs/THIRD_PARTY.md",
+        "to": "THIRD_PARTY.md"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "学习帮-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true
+    }
+  }
+}

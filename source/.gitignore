@@ -1,0 +1,15 @@
+node_modules/
+dist/
+release/
+.cache/
+*.log
+.DS_Store
+*.tmp-*
+test-output/
+data/
+auth-vault.json
+*.local
+*.pfx
+*.p12
+native/**/build/
+*.node
