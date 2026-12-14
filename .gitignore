@@ -1,0 +1,27 @@
+# Dependencies and generated output
+**/node_modules/
+**/dist/
+**/release/
+**/.cache/
+**/test-output/
+**/native/**/build/
+**/*.node
+
+# Local application data and credentials
+**/data/
+**/auth-vault.json
+*.local
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Local archives, logs, and operating system files
+/backups/
+*.log
+*.tmp-*
+.DS_Store
+Thumbs.db
